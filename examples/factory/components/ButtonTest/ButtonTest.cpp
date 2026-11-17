@@ -10,26 +10,7 @@ LV_IMAGE_DECLARE(img_app_button_test);
 
 namespace {
 constexpr uint32_t GREEN = 0x188563, ERROR = 0xc64f55;
-constexpr unsigned SAMPLE_MS = 20, STABLE_SAMPLES = 3, MAX_COUNT = 9999;
-
-// Same release -> press -> release test as the 2.16 Button Test.
-// Three stable samples reject contact bounce. Holding a key on entry cannot pass.
-struct Sequence {
-    enum Phase { InitialRelease, Press, FinalRelease } phase = InitialRelease;
-    int candidate = -1, state = -1;
-    unsigned samples = 0;
-    bool update(int raw) {
-        if (raw < 0) { *this = {}; return false; }
-        if (raw != candidate) { candidate = raw; samples = 1; }
-        else if (samples < STABLE_SAMPLES) ++samples;
-        if (samples < STABLE_SAMPLES) return false;
-        state = raw;
-        if (phase == InitialRelease && !raw) phase = Press;
-        else if (phase == Press && raw) phase = FinalRelease;
-        else if (phase == FinalRelease && !raw) { phase = Press; return true; }
-        return false;
-    }
-};
+constexpr unsigned SAMPLE_MS = 20, MAX_COUNT = 9999;
 } // namespace
 
 using namespace app_ui;
@@ -73,7 +54,7 @@ ButtonTest::Card ButtonTest::createCard(const char *name, const char *signal, in
 bool ButtonTest::run()
 {
     root_=screen("Button Test",event,this);
-    label(root_,"Press and release each button",12,51,BSP_LCD_H_RES-24,&lv_font_montserrat_12,MUTED);
+    label(root_,"Press each button to test",12,51,BSP_LCD_H_RES-24,&lv_font_montserrat_12,MUTED);
     const char *names[]={"BOOT","LEFT","RIGHT"};
     const char *pins[]={"GPIO28 / Low","GPIO2 / Low","GPIO3 / Low"};
     for(int i=0;i<3;++i) cards_[i]=createCard(names[i],pins[i],74+i*62);
@@ -85,7 +66,7 @@ bool ButtonTest::run()
     button(root_,LV_SYMBOL_REFRESH "  Test again",12,295,BSP_LCD_H_RES-24,22,1,event,this,true);
     publish(View{}); reset_=false; shown_result_=-1;
     refresh();
-    timer_=lv_timer_create(poll,50,this);
+    timer_=lv_timer_create(poll,20,this);
     if(!timer_ || !start("button_test",4096,2)) { close(); return false; }
     return true;
 }
@@ -93,8 +74,10 @@ bool ButtonTest::run()
 void ButtonTest::work()
 {
     View view = snapshot();
-    Sequence sequence[3];
-    // Reset phases on resume, keeping completed test counts.
+    // Read BSP press counters so a press is retained even between UI polls.
+    uint32_t previous[3] = {};
+    bool baselined[3] = {};
+    // Resume keeps completed counts but ignores presses made in another APP.
     for(auto &button:view.buttons) button.state=-1;
     constexpr bsp_button_id_t ids[] = {BSP_BUTTON_ID_BOOT,BSP_BUTTON_ID_LEFT,BSP_BUTTON_ID_RIGHT};
     const char *names[]={"BOOT GPIO28","LEFT GPIO2","RIGHT GPIO3"};
@@ -103,26 +86,33 @@ void ButtonTest::work()
         const int64_t sample_start = esp_timer_get_time();
         if (reset_.exchange(false)) {
             view = View{};
-            for(auto &item:sequence) item=Sequence{};
+            for (auto &item:baselined) item=false;
         }
         for (int i = 0; i < 3; ++i) {
-            bool pressed = false;
-            const esp_err_t ret = bsp_button_get_pressed(ids[i], &pressed);
+            bsp_button_state_t state = {};
+            const esp_err_t ret = bsp_button_get_state(ids[i], &state);
             if (ret != last_error[i]) {
                 if (ret == ESP_OK) ESP_LOGI("button_test", "%s input ready", names[i]);
                 else ESP_LOGW("button_test", "%s read failed: %s", names[i], esp_err_to_name(ret));
                 last_error[i] = ret;
             }
-            if (sequence[i].update(ret == ESP_OK ? int(pressed) : -1)) {
-                if (view.buttons[i].count < MAX_COUNT) ++view.buttons[i].count;
+            if (ret != ESP_OK) { view.buttons[i].state = -1; baselined[i] = false; continue; }
+            if (baselined[i] && state.press_count != previous[i]) {
+                const uint32_t delta = state.press_count - previous[i];
+                const uint32_t remaining = MAX_COUNT - view.buttons[i].count;
+                view.buttons[i].count += delta < remaining ? delta : remaining;
                 ESP_LOGI("button_test", "%s passed, presses=%lu", names[i],
                          static_cast<unsigned long>(view.buttons[i].count));
             }
-            view.buttons[i].state = sequence[i].state;
+            if (!baselined[i] || view.buttons[i].state != int(state.pressed))
+                ESP_LOGI("button_test", "%s %s", names[i], state.pressed ? "PRESSED" : "RELEASED");
+            previous[i] = state.press_count;
+            baselined[i] = true;
+            view.buttons[i].state = int(state.pressed);
         }
         publish(view);
         const int64_t elapsed_ms = (esp_timer_get_time() - sample_start) / 1000;
-        // Always yield, including after an I2C error or timeout.
+        // Always yield; the BSP timer owns debounce and press capture.
         vTaskDelay(pdMS_TO_TICKS(elapsed_ms < SAMPLE_MS ? SAMPLE_MS - elapsed_ms : SAMPLE_MS));
     }
 }

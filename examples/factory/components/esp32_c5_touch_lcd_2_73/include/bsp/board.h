@@ -38,10 +38,18 @@ typedef enum { BSP_BUTTON_ID_BOOT, BSP_BUTTON_ID_LEFT, BSP_BUTTON_ID_RIGHT } bsp
 esp_err_t bsp_user_button_init(void);
 /* Read raw state into pressed; no debounce in this getter. */
 esp_err_t bsp_button_get_pressed(bsp_button_id_t button, bool *pressed);
-/* Global debounced press count; compare snapshots for per-APP counts. */
+typedef struct {
+    bool pressed;
+    uint32_t press_count;
+} bsp_button_state_t;
+/* Atomic debounced state/count, using the same sampler for all three keys.
+ * Count once on press after a stable release; holding does not auto-repeat. */
+esp_err_t bsp_button_get_state(bsp_button_id_t button, bsp_button_state_t *state);
+/* BOOT's global debounced press count; compare snapshots for per-APP counts. */
 uint32_t bsp_user_button_get_press_count(void);
 
-/* RTC calendar is independent of SNTP system time. */
+/* RTC stores a Beijing calendar. The network worker seeds system time from it
+ * at startup and writes SNTP corrections back; GUI reads use wifi_manager_get_clock(). */
 typedef struct {
     uint16_t year; /* 1970..2069 */
     uint8_t month, day, hour, minute, second, weekday; /* Month 1..12; weekday 0=Sunday */

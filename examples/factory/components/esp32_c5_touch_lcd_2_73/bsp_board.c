@@ -30,7 +30,7 @@ static SemaphoreHandle_t sensor_mutex, sd_mutex;
 static sdmmc_card_t *sdcard;
 static unsigned sd_leases;
 static esp_timer_handle_t boot_timer;
-static uint32_t boot_presses;
+static bsp_button_state_t button_states[3];
 static portMUX_TYPE boot_lock = portMUX_INITIALIZER_UNLOCKED;
 static bsp_init_status_t status = {
     ESP_ERR_INVALID_STATE, ESP_ERR_INVALID_STATE, ESP_ERR_INVALID_STATE,
@@ -87,21 +87,32 @@ esp_err_t bsp_battery_get_charging(bool *charging)
 /**************************************************************************************************
  * Active-low BOOT, LEFT and RIGHT buttons
  **************************************************************************************************/
-static void sample_boot(void *arg)
+static void sample_buttons(void *arg)
 {
     (void)arg;
-    static int candidate = -1, stable = -1;
-    static unsigned samples;
-    static bool released;
-    int raw = gpio_get_level(BSP_BUTTON_BOOT) == BSP_BUTTON_BOOT_ACTIVE_LEVEL;
-    if (raw != candidate) { candidate = raw; samples = 1; }
-    else if (samples < 3) ++samples;
-    if (samples < 3 || raw == stable) return;
-    stable = raw;
-    if (!raw) released = true;
-    else if (released) {
-        released = false;
-        portENTER_CRITICAL(&boot_lock); ++boot_presses; portEXIT_CRITICAL(&boot_lock);
+    static struct {
+        int candidate, stable;
+        unsigned samples;
+        bool released;
+    } filters[3] = {{-1,-1,0,false},{-1,-1,0,false},{-1,-1,0,false}};
+    const gpio_num_t pins[] = {BSP_BUTTON_BOOT, BSP_BUTTON_LEFT, BSP_BUTTON_RIGHT};
+    // Keep BOOT's original sampling and debounce; LEFT/RIGHT use it identically.
+    for (unsigned i = 0; i < 3; ++i) {
+        int raw = gpio_get_level(pins[i]) == BSP_BUTTON_BOOT_ACTIVE_LEVEL;
+        if (raw != filters[i].candidate) { filters[i].candidate = raw; filters[i].samples = 1; }
+        else if (filters[i].samples < 3) ++filters[i].samples;
+        if (filters[i].samples < 3 || raw == filters[i].stable) continue;
+        filters[i].stable = raw;
+        bool count = false;
+        if (!raw) filters[i].released = true;
+        else if (filters[i].released) {
+            filters[i].released = false;
+            count = true;
+        }
+        portENTER_CRITICAL(&boot_lock);
+        button_states[i].pressed = raw != 0;
+        if (count) ++button_states[i].press_count;
+        portEXIT_CRITICAL(&boot_lock);
     }
 }
 esp_err_t bsp_user_button_init(void)
@@ -113,7 +124,7 @@ esp_err_t bsp_user_button_init(void)
         .intr_type = GPIO_INTR_DISABLE,
     };
     ESP_RETURN_ON_ERROR(gpio_config(&cfg), TAG, "BOOT/LEFT/RIGHT");
-    const esp_timer_create_args_t args = {.callback = sample_boot, .name = "boot_button"};
+    const esp_timer_create_args_t args = {.callback = sample_buttons, .name = "board_buttons"};
     ESP_RETURN_ON_ERROR(esp_timer_create(&args, &boot_timer), TAG, "BOOT timer");
     esp_err_t ret = esp_timer_start_periodic(boot_timer, 20000);
     if (ret == ESP_OK) boot_ready = true;
@@ -130,8 +141,17 @@ esp_err_t bsp_button_get_pressed(bsp_button_id_t button, bool *pressed)
 }
 uint32_t bsp_user_button_get_press_count(void)
 {
-    portENTER_CRITICAL(&boot_lock); uint32_t n = boot_presses; portEXIT_CRITICAL(&boot_lock);
+    portENTER_CRITICAL(&boot_lock); uint32_t n = button_states[BSP_BUTTON_ID_BOOT].press_count; portEXIT_CRITICAL(&boot_lock);
     return n;
+}
+esp_err_t bsp_button_get_state(bsp_button_id_t button, bsp_button_state_t *state)
+{
+    if (!state || button < BSP_BUTTON_ID_BOOT || button > BSP_BUTTON_ID_RIGHT) return ESP_ERR_INVALID_ARG;
+    if (!boot_ready) return ESP_ERR_INVALID_STATE;
+    portENTER_CRITICAL(&boot_lock);
+    *state = button_states[button];
+    portEXIT_CRITICAL(&boot_lock);
+    return ESP_OK;
 }
 
 /**************************************************************************************************

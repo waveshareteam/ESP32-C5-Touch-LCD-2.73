@@ -7,6 +7,9 @@
 #include "esp_brookesia.hpp"
 #include "Settings.hpp"
 #include "Photos.hpp"
+#include "Watch.hpp"
+#include "Badge.hpp"
+#include "badge_service.hpp"
 #include "Weather.hpp"
 #include "Sensor.hpp"
 #include "Games.hpp"
@@ -58,7 +61,10 @@ static bool app_start()
         {"2048", Games::requestInstance()},
         {"Button Test", ButtonTest::requestInstance()},
         {"PinsTest", PinsTest::requestInstance()},
+        {"Badge", Badge::requestInstance()},
+        {"Watch", Watch::requestInstance()},
     };
+    constexpr unsigned app_count = sizeof(apps) / sizeof(apps[0]);
     unsigned installed = 0;
     for (const auto &entry : apps) {
         int id = entry.app ? phone->installApp(entry.app) : -1;
@@ -76,17 +82,18 @@ static bool app_start()
             else bar->clearClock();
         }, 1000, status);
     }
-    ESP_LOGI(TAG, "Desktop ready: 320x320, %u/10 APPs; internal free=%u, largest=%u; PSRAM=%u",
-             installed, (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+    ESP_LOGI(TAG, "Desktop ready: 320x320, %u/%u APPs; internal free=%u, largest=%u; PSRAM=%u",
+             installed, app_count, (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
              (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
              (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
-    return installed == 10;
+    return installed == app_count;
 }
 extern "C" void app_main()
 {
     esp_err_t ret = bsp_init();
     if (ret != ESP_OK) { ESP_LOGE(TAG, "Board startup: %s", esp_err_to_name(ret)); return; }
     if (!settings_service_start()) ESP_LOGE(TAG, "Settings worker unavailable");
+    if (!badge::prepare()) ESP_LOGE(TAG, "Badge portal unavailable");
     if (!wifi_manager_init()) ESP_LOGE(TAG, "Network worker unavailable");
     if (!app_start()) ESP_LOGE(TAG, "Some desktop APPs failed; check preceding errors");
     ret = bsp_display_show();

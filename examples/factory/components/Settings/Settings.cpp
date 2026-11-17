@@ -156,7 +156,7 @@ void Settings::show(Page page)
         }
 
         const char *titles[] = {"Wi-Fi scan", "Wi-Fi setup", "SD card", "About"};
-        const char *details[] = {"Discover nearby networks", "Connect with your phone", "Capacity and free space", "Device and firmware"};
+        const char *details[] = {"Discover nearby networks", "Wi-Fi and badge images", "Capacity and free space", "Device and firmware"};
         const char *symbols[] = {LV_SYMBOL_WIFI, LV_SYMBOL_WIFI, LV_SYMBOL_SD_CARD, LV_SYMBOL_SETTINGS};
         const Action actions[] = {OPEN_WIFI, OPEN_SETUP, OPEN_SD, OPEN_ABOUT};
         for (int i = 0; i < 4; ++i) {
@@ -203,7 +203,7 @@ void Settings::show(Page page)
         values_[0]=label(card,"",10,2,196,&lv_font_montserrat_14);
         label(card,"Password: " WIFI_PROVISION_PASSWORD,10,21,196,&lv_font_montserrat_14,MUTED);
         label(card,WIFI_PROVISION_URL,10,39,196,&lv_font_montserrat_14,ACCENT);
-        label(body_,"Open 192.168.4.1 to set Wi-Fi.",4,230,208,&lv_font_montserrat_12,MUTED);
+        label(body_,"192.168.4.1: Wi-Fi / Photo Badge",4,230,CONTENT_W-8,&lv_font_montserrat_12,MUTED);
         values_[1]=label(body_,"",4,248,208,&lv_font_montserrat_12,ACCENT);
     } else if (page == SD) {
         set_text(title_, "SD card");
