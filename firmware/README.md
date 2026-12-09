@@ -6,16 +6,7 @@ For ESP32-C5-Touch-LCD-2.73 (ESP32-C5, 32 MB Flash). The BIN is a complete merge
 
 | File | Purpose | Flash address |
 | --- | --- | --- |
-| [ESP32-C5-Touch-LCD-2.73_FactoryOnly_20261123.bin](ESP32-C5-Touch-LCD-2.73_FactoryOnly_20261123.bin) | **Recommended.** Restore the 320 × 320 touch desktop with 12 apps. | `0x0` |
-
-## Version 20261123 features
-
-- **Desktop and hardware tests:** four icons per page, display color test, touch drawing, button and GPIO tests, RTC, six-axis IMU and temperature/humidity readings, plus a gravity ball app.
-- **Photos and Badge:** Photos displays JPG/JPEG files from `/photo` on a FAT32 microSD card. Badge accepts images uploaded from a phone through the board's web page and stores six image slots in internal Flash; no SD card is needed for Badge.
-- **Wi-Fi, weather and clock:** connect to 2.4 GHz or 5 GHz Wi-Fi for weather and time synchronization. Watch starts from the onboard RTC, synchronizes Beijing time (UTC+8) when online, and writes it back to the RTC.
-- **Settings and games:** adjust brightness, check Wi-Fi and SD information, or play 2048.
-
-For app controls, Wi-Fi setup and SD card preparation, see the [factory desktop user guide](../examples/factory/README.md#desktop-controls).
+| [ESP32-C5-Touch-LCD-2.73_FactoryOnly_20261123.bin](ESP32-C5-Touch-LCD-2.73_FactoryOnly_20261123.bin) | Restore the factory touch desktop. | `0x0` |
 
 ## Flash from Windows
 
