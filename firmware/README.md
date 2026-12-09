@@ -23,7 +23,3 @@ Install esptool with `python -m pip install esptool`. Open a terminal in the fol
 ```sh
 python -m esptool --chip esp32c5 --port COMx write-flash 0x0 "ESP32-C5-Touch-LCD-2.73_FactoryOnly_20261123.bin"
 ```
-
-## After reset
-
-The board displays the 320 × 320 factory desktop. Swipe left or right to change pages. Draw a line in **Touch Test** to check touch input or open **Sensor** to view onboard readings.

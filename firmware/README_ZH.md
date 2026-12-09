@@ -23,7 +23,3 @@
 ```sh
 python -m esptool --chip esp32c5 --port COMx write-flash 0x0 "ESP32-C5-Touch-LCD-2.73_FactoryOnly_20261123.bin"
 ```
-
-## 开机效果
-
-复位后会显示 320 × 320 出厂桌面。左右滑动可换页，打开 **Touch Test** 画线可检查触摸，打开 **Sensor** 可查看板载传感器读数。
