@@ -76,7 +76,8 @@ Arduino 选择 **ESP32C5 Dev Module、16 MB Flash、QIO、PSRAM Enabled、16M Fl
 
 ## 🤝 支持
 
-产品使用、硬件和订单问题请联系 [Waveshare 技术支持](https://service.waveshare.com/)。
+- 示例或仓库问题：请[提交 Issue](https://github.com/waveshareteam/ESP32-C5-Touch-LCD-2.73/issues)。
+- 产品使用、硬件和订单问题：请联系 [Waveshare 技术支持](https://service.waveshare.com/)。
 
 ## 📄 许可证
 

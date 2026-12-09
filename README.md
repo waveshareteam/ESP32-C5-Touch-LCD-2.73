@@ -76,7 +76,8 @@ Arduino uses **ESP32C5 Dev Module, 16 MB Flash, QIO, PSRAM Enabled, 16M Flash (3
 
 ## 🤝 Support
 
-For product usage, hardware or order questions, contact [Waveshare support](https://service.waveshare.com/).
+- Example or repository problems: [open an issue](https://github.com/waveshareteam/ESP32-C5-Touch-LCD-2.73/issues).
+- Product usage, hardware or order questions: [Waveshare support](https://service.waveshare.com/).
 
 ## 📄 License
 
