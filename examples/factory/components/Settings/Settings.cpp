@@ -200,7 +200,7 @@ void Settings::show(Page page)
         lv_obj_set_style_text_align(qr_hint_, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_center(qr_hint_);
         auto *card=box(body_,0,170,CONTENT_W,56);
-        values_[0]=label(card,"",10,2,196,&lv_font_montserrat_14);
+        values_[0]=label(card,"",10,2,CONTENT_W-20,&lv_font_montserrat_14);
         label(card,"Password: " WIFI_PROVISION_PASSWORD,10,21,196,&lv_font_montserrat_14,MUTED);
         label(card,WIFI_PROVISION_URL,10,39,196,&lv_font_montserrat_14,ACCENT);
         label(body_,"192.168.4.1: Wi-Fi / Photo Badge",4,230,CONTENT_W-8,&lv_font_montserrat_12,MUTED);

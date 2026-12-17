@@ -756,7 +756,7 @@ static void network_worker(void *arg)
     wifi_manager_snapshot_t view={0};
     uint8_t mac[6]={0};
     esp_read_mac(mac,ESP_MAC_WIFI_SOFTAP);
-    snprintf(view.ap_ssid,sizeof(view.ap_ssid),"C5-LCD-2.73-%02X%02X%02X",mac[3],mac[4],mac[5]);
+    snprintf(view.ap_ssid,sizeof(view.ap_ssid),"C5-Touch-LCD-2.73-%02X%02X%02X",mac[3],mac[4],mac[5]);
     set_message(&view,"Starting Wi-Fi...");
     esp_err_t result=initialize_radio();
     if (result!=ESP_OK) {

@@ -113,31 +113,23 @@ def draw_time(im):
         draw.text(box((56, y)), text, font=font, anchor="mm", fill=accent)
 
 
-def draw_landscape(im):
-    """An edge-to-edge landscape without a device case or screen bezel."""
-    picture = Image.new("RGBA", im.size)
-    gradient_panel(picture, (24, 23, 88, 87), 0, "#708fba", "#f8c5ae")
-    ellipse(picture, (65, 30, 76, 41), "#ffe5b5")
-    polygon(picture, [(24, 57), (36, 43), (47, 54), (61, 39),
-                      (77, 56), (88, 46), (88, 69), (24, 69)], "#8b9db7")
-    polygon(picture, [(24, 63), (39, 38), (57, 64)], "#436480")
-    polygon(picture, [(39, 38), (34, 47), (39, 45), (42, 49), (45, 48)], "#f0f3e9")
-    polygon(picture, [(39, 38), (43, 55), (57, 64)], "#63839a")
-    polygon(picture, [(55, 64), (73, 44), (88, 60), (88, 70)], "#365a76")
-    polygon(picture, [(73, 44), (65, 53), (72, 51), (75, 54), (79, 51)], "#e1e8e3")
-    polygon(picture, [(73, 44), (79, 62), (88, 60)], "#54788f")
-    gradient_panel(picture, (24, 63, 88, 87), 0, "#82b8c0", "#386e8b")
-    polygon(picture, [(24, 63), (43, 65), (52, 68), (34, 72), (24, 77)], "#254e61")
-    polygon(picture, [(88, 61), (70, 65), (63, 69), (79, 73), (88, 78)], "#25465b")
-    for y, x0, x1 in ((69, 53, 61), (73, 48, 63), (78, 53, 72), (83, 39, 58)):
-        line(picture, [(x0, y), (x1, y)], "#b0d2d0", .65)
-    polygon(picture, [(24, 78), (33, 81), (44, 87), (24, 87)], "#183a49")
-    polygon(picture, [(88, 77), (78, 81), (71, 87), (88, 87)], "#173549")
-    for x, y, height in ((28, 73, 11), (32, 77, 8), (83, 75, 10)):
-        line(picture, [(x, y), (x, y+height)], "#163b46", .9)
-        polygon(picture, [(x, y), (x-3, y+height*.7), (x+3, y+height*.7)], "#163b46")
-    face = picture.crop(box((24, 23, 88, 87)))
-    im.alpha_composite(face.resize(im.size, Image.Resampling.LANCZOS))
+def draw_badge(im):
+    """A metal-framed electronic name badge with an inset portrait."""
+    rounded(im, (1, 1, 111, 111), 24, None, "#427069", 1)
+    shadow(im, (14, 34, 98, 93), 13)
+
+    gradient_panel(im, (43, 20, 69, 42), 6, "#f2d9ad", "#ad8053")
+    rounded(im, (49, 25, 63, 29.5), 2.25, "#274941")
+    gradient_panel(im, (14, 33, 98, 89), 13, "#f1dbb5", "#a77c4e")
+    gradient_panel(im, (16, 35, 96, 87), 11, "#334b46", "#142b29")
+    rounded(im, (20, 39, 92, 83), 8, None, "#567367", 1)
+
+    gradient_panel(im, (25, 44, 58, 78), 6, "#eddbb8", "#b69a72")
+    ellipse(im, (36, 49, 47, 60), "#29453e")
+    ImageDraw.Draw(im).pieslice(box((30, 62, 53, 83)), 180, 360, fill="#29453e")
+    rounded(im, (64, 52, 85, 56), 2, "#eedbbb")
+    rounded(im, (64, 61, 80, 64), 1.5, "#a5bbad")
+    rounded(im, (64, 69, 75, 72), 1.5, "#a5bbad")
 
 
 def draw_pins(im):
@@ -169,7 +161,7 @@ def icon(kind):
     im = Image.new("RGBA", (SIZE*S, SIZE*S))
     colors = {
         "watch": ("#678bb5", "#293f68"),
-        "badge": ("#80b3ab", "#335f69"),
+        "badge": ("#3e6960", "#183832"),
         "pins": ("#9c8cdb", "#424e98"),
     }
     gradient_panel(im, (0, 0, SIZE, SIZE), 25, *colors[kind])
@@ -178,7 +170,7 @@ def icon(kind):
     elif kind == "pins":
         draw_pins(im)
     else:
-        draw_landscape(im)
+        draw_badge(im)
     # Keep shadows inside the common rounded silhouette.
     mask = Image.new("L", im.size)
     rounded(mask, (0, 0, SIZE-.25, SIZE-.25), 25, 255)
@@ -212,7 +204,7 @@ def contact_sheet(icons, path):
         x = index*280+28
         large = im.resize((224, 224), Image.Resampling.LANCZOS)
         sheet.paste(large, (x, 24), large)
-        label = {"watch": "Watch / 10:45", "badge": "Badge / picture", "pins": "PinsTest / GPIO"}[kind]
+        label = {"watch": "Watch / 10:45", "badge": "Badge / name badge", "pins": "PinsTest / GPIO"}[kind]
         d.text((x, 263), label, font=font, fill="#e2eaf4")
         # Native size on a light field reveals transparent corners.
         d.rounded_rectangle((x, 299, x+224, 427), 12, fill="#e4eaf0")
