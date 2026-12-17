@@ -12,7 +12,7 @@ ESP32-C5-Touch-LCD-2.73。开发板和 USB 数据线；测试电池电压时需�
 
 ## 运行方法
 
-1. 按照 [ESP-IDF 入门指南](../../../docs/getting-started-idf_ZH.md)配置环境，在 ESP-IDF v5.5.4 终端打开本项目。
+1. 按照 [ESP-IDF 入门指南](../README_ZH.md)配置环境，在 ESP-IDF v5.5.4 终端打开本项目。
 2. 执行 `idf.py build`，再执行 `idf.py flash monitor`。
 3. 将屏幕电压与电池端子处的万用表读数比较。
 
@@ -24,4 +24,4 @@ ESP32-C5-Touch-LCD-2.73。开发板和 USB 数据线；测试电池电压时需�
 
 本例为标称电压测量，并非电量百分比。仅接 USB 的读数不能判断电池是否接入或剩余容量，参考电压和分压电阻误差会影响精度。
 
-引脚和板载用途请参阅[板级 IO 指南](../../../docs/board-io_ZH.md)。
+引脚定义请参阅[板级配置](components/esp32_c5_touch_lcd_2_73/include/bsp/esp32_c5_touch_lcd_2_73.h)。

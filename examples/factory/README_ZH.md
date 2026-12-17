@@ -10,7 +10,7 @@
 
 ## 编译与烧录
 
-先按 [ESP-IDF 入门指南](../../docs/getting-started-idf_ZH.md)配置环境，在 ESP-IDF v5.5.4 终端中打开本 `factory` 目录：
+先按 [ESP-IDF 入门指南](../esp-idf/README_ZH.md)配置环境，在 ESP-IDF v5.5.4 终端中打开本 `factory` 目录：
 
 ```sh
 idf.py build
@@ -23,13 +23,13 @@ idf.py -p PORT flash monitor
 
 ## 桌面操作
 
-桌面每页显示 4 个图标，左右滑动切换页面，点击图标打开应用。多数应用可从屏幕底部中间向上滑动返回；Display Test 使用双击退出，Touch Test 使用左上角返回箭头。
+桌面每页显示 4 个图标，左右滑动切换页面，点击图标打开应用。多数应用可从屏幕底部中间向上滑动返回。Display Test 使用双击退出。Touch Test 先点顶部 UI，再点 Exit 返回桌面。
 
 | 应用 | 操作与效果 |
 | --- | --- |
 | Display Test | 红、绿、蓝、黄、白依次全屏显示，每种颜色 1 秒。检查坏点、线条和异常颜色，双击返回。 |
 | Settings | 调整并保存亮度，查看 Wi-Fi、SD 卡和设备信息。 |
-| Touch Test | 保留原绘图功能，提供 5 种颜色、3 种笔宽、清除及隐藏/显示控制栏；LEFT 撤销，RIGHT 重做，多指不绘制，左上角箭头返回。 |
+| Touch Test | 用单指绘画，提供 5 种颜色和 3 种笔宽。点顶部 UI 隐藏工具栏，按钮变为 Exit，再点 Exit 返回桌面。重新打开应用即可清空画布。 |
 | GravityBall | 平放校准后倾斜开发板移动小球；按 BOOT 重新校准。 |
 | Photos | 读取 SD 卡 `/photo` 中的 JPG/JPEG 图片，左右滑动切图。保持原图比例，320 × 320 方图可铺满屏幕。 |
 | Weather | 连接可访问互联网的 Wi-Fi 后查看天气，支持刷新和连接状态提示。 |
@@ -55,7 +55,7 @@ idf.py -p PORT flash monitor
 ## Wi-Fi 配网
 
 1. 默认演示网络为 **weather-wifi**，密码 **12345678**；已保存的用户网络优先。
-2. 使用其他路由器时，打开 **Settings → Wi-Fi setup**，查看屏幕上的热点名和二维码。
+2. 使用其他路由器时，打开 **Settings → Wi-Fi setup**。扫描屏幕上的二维码，或连接 **C5-Touch-LCD-2.73-XXXXXX** 热点，后六位以屏幕为准。
 3. 手机连接设备热点，密码为 **12345678**，在浏览器打开 **http://192.168.4.1**。即使手机提示无法上网，也请保持连接该热点。
 4. 填写路由器名称和密码并提交。保存后重启会复用该配置，C5 支持 2.4 GHz 和 5 GHz Wi-Fi。
 
@@ -76,4 +76,4 @@ idf.py -p PORT flash monitor
 | 某个传感器无数据 | 检查对应 I²C 初始化和读取日志，其他应用可继续使用。 |
 | 串口无信息 | 选择 USB Serial/JTAG 端口，设为 115200，监视器打开后按 RESET。 |
 
-引脚连接和显示像素格式请参阅[板级 IO 指南](../../docs/board-io_ZH.md)。
+板载引脚定义请参阅 [BSP 配置](components/esp32_c5_touch_lcd_2_73/include/bsp/esp32_c5_touch_lcd_2_73.h)。显示使用 RGB565 绘图，由 ILI9488 驱动转换为 RGB666 传输。

@@ -1,13 +1,13 @@
 # ESP-IDF 首次使用
 
-[English](getting-started-idf.md) | [简体中文](getting-started-idf_ZH.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
 首次使用时按本页准备电脑，之后根据各示例 README 操作即可；测试板载外设不需要修改引脚，也不需要另接同类传感器。
 
 ## 准备环境
 
 1. 下载并解压整个仓库，不要在 ZIP 压缩包里直接编译。
-2. 按官方说明安装 [ESP-IDF v5.5.4（ESP32-C5）](https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.4/esp32c5/get-started/)。使用 VS Code 时安装 Espressif 的 ESP-IDF 扩展，选择已安装的 v5.5.4 环境；仓库使用的版本见[仓库首页](../README_ZH.md)的环境表。
+2. 按官方说明安装 [ESP-IDF v5.5.4（ESP32-C5）](https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.4/esp32c5/get-started/)。使用 VS Code 时安装 Espressif 的 ESP-IDF 扩展，选择已安装的 v5.5.4 环境；仓库使用的版本见[仓库首页](../../README_ZH.md)的环境表。
 3. 打开要运行的单个示例目录，例如 `examples/esp-idf/06_lvgl_demo`，不要打开仓库根目录或 `components`；目录中应有 `CMakeLists.txt`，工程会自动选择 **ESP32-C5**。
 4. 在 VS Code 命令面板执行 **ESP-IDF: Open ESP-IDF Terminal**；也可打开已安装的 ESP-IDF 终端，再进入示例目录，后续命令都在这个终端运行。
 
@@ -24,14 +24,14 @@
 
 根据各示例 README 的“预期现象”观察结果；所有示例都会点亮屏幕并显示数据或测试结果。SD 示例先完成卡测试再显示结果，传感器异常会在屏幕上提示。
 
-烧录基础示例后将运行该示例；要恢复桌面，请按[出厂固件说明](../examples/factory/README_ZH.md)重新烧录出厂镜像。
+烧录基础示例后将运行该示例；要恢复桌面，请按[固件烧录说明](../../firmware/README_ZH.md)重新烧录出厂镜像。
 
 ## 常见问题
 
 | 现象 | 处理方法 |
 | --- | --- |
 | 提示找不到 `idf.py` | 使用已启用 v5.5.4 的 ESP-IDF 终端，不要直接使用普通终端。 |
-| 找不到串口 | 换一根确定可传数据的 USB 线或 USB 接口，驱动与连接方法见[固件指南](../examples/factory/README_ZH.md)。 |
+| 找不到串口 | 换一根确定可传数据的 USB 线或 USB 接口，连接与烧录方法见[固件指南](../../firmware/README_ZH.md)。 |
 | 无法打开串口 | 关闭其他串口监视器，确认开发板串口后重试。 |
 | 一直停在连接中 | 按住 BOOT，按下并松开 RESET，再松开 BOOT 后重试烧录；烧录结束后按 RESET 运行。 |
 | 串口乱码或没有信息 | 核对波特率，打开监视器后按 RESET；只在启动时打印的示例不会持续重复输出。 |

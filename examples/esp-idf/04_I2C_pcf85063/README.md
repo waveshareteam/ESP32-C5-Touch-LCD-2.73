@@ -12,7 +12,7 @@ ESP32-C5-Touch-LCD-2.73, a USB data cable and a 2.4 GHz Wi-Fi network with Inter
 
 ## How to Run
 
-1. Complete the [ESP-IDF guide](../../../docs/getting-started-idf.md) and open this project in an ESP-IDF v5.5.4 terminal.
+1. Complete the [ESP-IDF guide](../README.md) and open this project in an ESP-IDF v5.5.4 terminal.
 2. Enter your network name and password in [`wifi_config.h`](main/wifi_config.h) using `RTC_WIFI_SSID` and `RTC_WIFI_PASSWORD`.
 3. Run `idf.py build`, then `idf.py flash monitor`.
 
@@ -24,4 +24,4 @@ Startup reads the existing RTC calendar without resetting it. Once network time 
 
 An empty SSID leaves RTC-only mode; check network access if the screen keeps waiting for NTP. An invalid RTC calendar is initialized by the BSP to 2025-01-01 12:00:00 before network synchronization; RTC communication errors show `RTC unavailable`. Time retention requires continued RTC power.
 
-See the [board IO guide](../../../docs/board-io.md) for pins and reserved functions.
+See the [board configuration](components/esp32_c5_touch_lcd_2_73/include/bsp/esp32_c5_touch_lcd_2_73.h) for pin assignments.

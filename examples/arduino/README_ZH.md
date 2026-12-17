@@ -1,6 +1,6 @@
 # Arduino 首次使用
 
-[English](getting-started-arduino.md) | [简体中文](getting-started-arduino_ZH.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
 按本页完成一次 IDE 设置，之后打开各示例 README 指定的草图即可；请保留完整仓库，确保附带库没有遗漏。
 
@@ -8,7 +8,7 @@
 
 1. 安装 [Arduino IDE](https://www.arduino.cc/en/software/)，解压本仓库。
 2. 在**首选项 → 附加开发板管理器网址**中添加 `https://espressif.github.io/arduino-esp32/package_esp32_index.json`。
-3. 打开**开发板管理器**，搜索 **esp32**，安装 **esp32 by Espressif Systems 3.3.12**；对应版本也可在[仓库首页](../README_ZH.md)的环境表查看。
+3. 打开**开发板管理器**，搜索 **esp32**，安装 **esp32 by Espressif Systems 3.3.12**；对应版本也可在[仓库首页](../../README_ZH.md)的环境表查看。
 4. 将**首选项 → 项目文件夹位置**设置为解压后仓库的 `examples/arduino`，重启 IDE；其中的 `libraries` 提供所需库和 LVGL，不要再用其他版本覆盖。
 
 如果想保留原项目文件夹位置，也可以把 `examples/arduino/libraries` 中的内容复制到原项目文件夹的 `libraries` 目录，包含 `lv_conf.h`。
@@ -36,7 +36,7 @@
 3. 打开**串口监视器**，设为 **115200 波特率**，再按 **RESET**（复位），查看启动信息。
 4. 根据示例的“怎么运行”和“预期现象”操作；所有示例都会点亮屏幕并显示对应数据或测试结果，串口提供补充信息。
 
-烧录后将运行该示例；需要恢复桌面时，按[出厂固件说明](../examples/factory/README_ZH.md)重新烧录。
+烧录后将运行该示例；需要恢复桌面时，按[固件烧录说明](../../firmware/README_ZH.md)重新烧录。
 
 ## 常见问题
 

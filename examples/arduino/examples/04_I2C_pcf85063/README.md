@@ -12,7 +12,7 @@ ESP32-C5-Touch-LCD-2.73, a USB data cable and a 2.4 GHz Wi-Fi network with Inter
 
 ## How to Run
 
-1. Complete the [Arduino guide](../../../../docs/getting-started-arduino.md) and open `04_I2C_pcf85063.ino`.
+1. Complete the [Arduino guide](../../README.md) and open `04_I2C_pcf85063.ino`.
 2. Enter your network name and password in [`wifi_config.h`](wifi_config.h) using `RTC_WIFI_SSID` and `RTC_WIFI_PASSWORD`.
 3. Upload to **ESP32C5 Dev Module**, open Serial Monitor at **115200 baud**, then press RESET.
 
@@ -24,4 +24,4 @@ Startup reads the existing RTC calendar without resetting it. Once network time 
 
 An empty SSID leaves RTC-only mode; check network access if the screen keeps waiting for NTP. If the RTC calendar is invalid, the screen shows `RTC unavailable` until synchronization succeeds; time retention requires continued RTC power.
 
-See the [board IO guide](../../../../docs/board-io.md) for pins and reserved functions.
+See the [board configuration](../../libraries/board_config/src/pin_config.h) for pin assignments.

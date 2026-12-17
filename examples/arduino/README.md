@@ -1,6 +1,6 @@
 # Arduino: First Use
 
-[English](getting-started-arduino.md) | [简体中文](getting-started-arduino_ZH.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
 Prepare the IDE once with this guide, then open the sketch named in the example README. Keep the complete downloaded repository so the supplied libraries are available.
 
@@ -8,7 +8,7 @@ Prepare the IDE once with this guide, then open the sketch named in the example 
 
 1. Install [Arduino IDE](https://www.arduino.cc/en/software/) and extract this repository.
 2. In **Preferences → Additional boards manager URLs**, add `https://espressif.github.io/arduino-esp32/package_esp32_index.json`.
-3. Open **Boards Manager**, search for **esp32**, and install **esp32 by Espressif Systems 3.3.12**; the selected version is also listed in the [repository README](../README.md).
+3. Open **Boards Manager**, search for **esp32**, and install **esp32 by Espressif Systems 3.3.12**; the selected version is also listed in the [repository README](../../README.md).
 4. Set **Preferences → Sketchbook location** to the extracted repository's `examples/arduino` folder, then restart the IDE. Its `libraries` folder supplies the required libraries, including LVGL; do not install another LVGL version over it.
 
 If you want to keep your existing sketchbook location, copy the contents of `examples/arduino/libraries` into that sketchbook's `libraries` folder instead, including `lv_conf.h`.
@@ -36,7 +36,7 @@ The hardware has 32 MB Flash and 8 MB PSRAM. Arduino-ESP32 3.3.12 exposes a maxi
 3. Open **Serial Monitor**, select **115200 baud**, then press **RESET** to see messages from startup.
 4. Follow **How to Run** and **Expected Result** in the example README. All examples light the LCD and show their results; serial output provides additional details.
 
-Uploading an example replaces the factory desktop application; use the [factory application build instructions](../examples/factory/README.md) when you want to restore it.
+Uploading an example replaces the factory desktop application; use the [firmware flashing instructions](../../firmware/README.md) when you want to restore it.
 
 ## Troubleshooting
 

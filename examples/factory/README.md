@@ -10,7 +10,7 @@ Use a USB data cable. A FAT32 microSD card is needed only for the photo browser 
 
 ## Build and Upload
 
-Follow the [ESP-IDF setup guide](../../docs/getting-started-idf.md), then open this `factory` directory in an ESP-IDF v5.5.4 terminal:
+Follow the [ESP-IDF setup guide](../esp-idf/README.md), then open this `factory` directory in an ESP-IDF v5.5.4 terminal:
 
 ```sh
 idf.py build
@@ -23,13 +23,13 @@ If uploading remains at Connecting, hold BOOT, press and release RESET, then rel
 
 ## Desktop Controls
 
-The desktop shows four icons per page. Swipe horizontally to switch pages and tap an icon to open it. In most applications, swipe up from the bottom center to return. Display Test exits on a double tap; Touch Test has its own top-left back arrow.
+The desktop shows four icons per page. Swipe horizontally to switch pages and tap an icon to open it. In most applications, swipe up from the bottom center to return. Double-tap to leave Display Test. In Touch Test, tap UI at the top, then tap Exit to return to the desktop.
 
 | Application | How to use it |
 | --- | --- |
 | Display Test | Red, green, blue, yellow and white fill the screen in sequence, one second per color. Check for missing pixels, lines and abnormal colors. Double-tap to return. |
 | Settings | Adjust and save brightness; view Wi-Fi, SD card and device information. |
-| Touch Test | Draw on the original canvas. Select five colors and three brush widths; clear the canvas or hide/show the controls. LEFT undoes and RIGHT redoes. Multiple fingers do not draw. Use the back arrow to leave. |
+| Touch Test | Draw with one finger using five colors and three brush widths. Tap UI to hide the toolbar, then tap Exit to return to the desktop. Reopen the app to clear the canvas. |
 | GravityBall | Keep the board level for calibration, then tilt it to move the ball. BOOT recalibrates. |
 | Photos | Browse JPG/JPEG files in `/photo` on the SD card. Swipe left/right to change pictures. Images retain their aspect ratio; 320 × 320 square images fill the display. |
 | Weather | Connect Wi-Fi with Internet access, then view current weather and use refresh when needed. |
@@ -55,7 +55,7 @@ The battery reading is calculated from ADC voltage; USB power alone can also pro
 ## Connect Wi-Fi
 
 1. The demonstration defaults are SSID **weather-wifi**, password **12345678**. Saved user credentials take priority.
-2. To use another network, open **Settings → Wi-Fi setup** and follow the displayed hotspot name and QR code.
+2. To use another network, open **Settings → Wi-Fi setup**. Scan the displayed QR code or join **C5-Touch-LCD-2.73-XXXXXX**, using the six-character suffix shown on the screen.
 3. Join the device's setup hotspot with password **12345678**, then open **http://192.168.4.1** in a browser. Keep the phone on this hotspot even if it reports no Internet.
 4. Enter your router SSID and password. Saved credentials are reused after restart. The C5 configuration supports 2.4 GHz and 5 GHz Wi-Fi.
 
@@ -76,4 +76,4 @@ For badge pictures, open **Badge → Add images / Manage images** (or **Settings
 | Sensor value is unavailable | Check the corresponding I²C initialization/read log; other applications remain usable. |
 | No serial messages | Select the USB Serial/JTAG port, use 115200 baud and press RESET with the monitor open. |
 
-For board connections and display pixel format, see the [board IO guide](../../docs/board-io.md).
+See the [BSP configuration](components/esp32_c5_touch_lcd_2_73/include/bsp/esp32_c5_touch_lcd_2_73.h) for pin assignments. The display renders RGB565 and the ILI9488 driver converts it to RGB666 for transfer.

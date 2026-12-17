@@ -12,7 +12,7 @@ ESP32-C5-Touch-LCD-2.73. The board and a USB data cable. Disconnect external loa
 
 ## How to Run
 
-1. Complete the [Arduino guide](../../../../docs/getting-started-arduino.md) and open `01_exio.ino`.
+1. Complete the [Arduino guide](../../README.md) and open `01_exio.ino`.
 2. Upload to **ESP32C5 Dev Module**; open Serial Monitor at **115200 baud** and press RESET.
 3. Tap any EXIO tile to toggle its commanded output. Tap ALL LOW to drive all eleven low.
 
@@ -22,6 +22,8 @@ EXIO4–EXIO14 are driven LOW at startup. Successful writes update each tile to 
 
 ## Troubleshooting
 
+Direction register `0x02` and output register `0x03` use 16-bit little-endian values; direction mask `0xFFF7` keeps EXIO3 as an input.
+
 The tiles show commanded output levels, not an electrical loopback measurement. Use the eleven header outputs listed in the BSP; a -- or red message means the corresponding operation failed.
 
-See the [board IO guide](../../../../docs/board-io.md) for pins and reserved functions.
+See the [board configuration](../../libraries/board_config/src/pin_config.h) for pin assignments.

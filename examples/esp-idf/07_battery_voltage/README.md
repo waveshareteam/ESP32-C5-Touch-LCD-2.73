@@ -12,7 +12,7 @@ ESP32-C5-Touch-LCD-2.73. The board and a USB data cable; a compatible battery fo
 
 ## How to Run
 
-1. Complete the [ESP-IDF guide](../../../docs/getting-started-idf.md) and open this project in an ESP-IDF v5.5.4 terminal.
+1. Complete the [ESP-IDF guide](../README.md) and open this project in an ESP-IDF v5.5.4 terminal.
 2. Run `idf.py build`, then `idf.py flash monitor`.
 3. Compare the displayed voltage with a multimeter at the battery terminals.
 
@@ -24,4 +24,4 @@ Voltage and ADC cards refresh about once per second. Each reading averages eight
 
 This is a nominal voltage measurement, not a fuel-gauge percentage. USB-only readings cannot establish battery presence or remaining capacity; reference voltage and divider tolerance affect accuracy.
 
-See the [board IO guide](../../../docs/board-io.md) for pins and reserved functions.
+See the [board configuration](components/esp32_c5_touch_lcd_2_73/include/bsp/esp32_c5_touch_lcd_2_73.h) for pin assignments.
