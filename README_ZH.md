@@ -88,13 +88,14 @@ Arduino 公共库位于 [examples/arduino/libraries](examples/arduino/libraries/
 - [尺寸图（DXF）](hardware/mechanical/ESP32-C5-Touch-LCD-2.73.dxf)
 - [3D 模型（STEP）](hardware/mechanical/ESP32-C5-Touch-LCD-2.73.stp)
 - [官方商品页](https://www.waveshare.net/shop/ESP32-C5-Touch-LCD-2.73.htm)
+- [Gitee 仓库](https://gitee.com/waveshare/esp32-c5-touch-lcd-2.73)
 - [Wiki 文档](https://docs.waveshare.net/ESP32-C5-Touch-LCD-2.73/)
 - [ESP-IDF 示例](examples/esp-idf/README_ZH.md)
 - [Arduino 示例](examples/arduino/README_ZH.md)
 
 ## 🤝 支持
 
-- 示例或仓库问题：请[提交 Issue](https://github.com/waveshareteam/ESP32-C5-Touch-LCD-2.73/issues)。
+- 示例或仓库问题：请[提交 Issue](https://gitee.com/waveshare/esp32-c5-touch-lcd-2.73/issues)。
 - 产品使用及硬件问题：请联系[微雪技术支持](https://docs.waveshare.net/ESP32-C5-Touch-LCD-2.73/Technical-Support/)。
 
 ## 📄 许可证

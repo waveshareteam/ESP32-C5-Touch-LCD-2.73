@@ -88,6 +88,7 @@ Versions and board options are defined in [.github/product.json](.github/product
 - [Dimensions (DXF)](hardware/mechanical/ESP32-C5-Touch-LCD-2.73.dxf)
 - [3D model (STEP)](hardware/mechanical/ESP32-C5-Touch-LCD-2.73.stp)
 - [Official product page](https://www.waveshare.net/shop/ESP32-C5-Touch-LCD-2.73.htm)
+- [Gitee repository](https://gitee.com/waveshare/esp32-c5-touch-lcd-2.73)
 - [Wiki documentation](https://docs.waveshare.com/ESP32-C5-Touch-LCD-2.73/)
 - [ESP-IDF examples](examples/esp-idf/)
 - [Arduino examples](examples/arduino/)
