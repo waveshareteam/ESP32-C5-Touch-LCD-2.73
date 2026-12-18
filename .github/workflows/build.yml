@@ -1,7 +1,7 @@
 name: Build
 on:
   push:
-    branches: [main]
+    branches: [main, update/ESP32-C5-Touch-LCD-2.73-resources]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
